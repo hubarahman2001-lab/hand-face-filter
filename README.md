@@ -1,6 +1,10 @@
 **Live: https://hubarahman2001-lab.github.io/hand-face-filter/**
 
-# Red Thread
+# Hand Filters
+
+Two effects that live between your hands: **Red Thread** and **Frame Window**. Pick one on the first screen; the swap pill at the top switches between them.
+
+## Red Thread
 
 A circle of red thread hangs between your hands, and you control time with them. Open the page, allow the camera, tap Begin and hold both hands up.
 
@@ -10,6 +14,10 @@ A circle of red thread hangs between your hands, and you control time with them.
 - The pill at the top switches the thread colour (Vermilion, Gold, Ice, Violet). A low hum follows the speed of time.
 
 With one hand, the circle follows it and the height of the hand sets the time. With no camera, the mouse works: move for the circle, hold the button to freeze.
+
+## Frame Window
+
+Make an L with each hand, one low on the left and one high on the right. A frame opens between them with an animated look inside: Cartoon face (its eyes follow your finger), Comic dots, Pixel, Neon or Glitch. The pill at the top changes the look. With no camera, drag a box with the mouse.
 
 This repo is the home for hand and face camera filters. Hand tracking uses MediaPipe Hands, loaded from a public CDN. Your camera picture never leaves your device.
 
