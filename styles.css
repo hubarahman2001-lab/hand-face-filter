@@ -1,0 +1,20 @@
+/* © 2026 Huba Rahman. All rights reserved. Do not copy, reuse or sell. */
+:root{--ink:#0c0708;--red:#e8362f;--gold:#f2c46d;--paper:#f4ebe0;--glass:rgba(24,12,12,.7);--line:rgba(242,196,109,.25)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--ink);color:var(--paper);font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",Georgia,serif;overflow:hidden}
+#cv{position:fixed;inset:0;width:100%;height:100%}#vid{position:fixed;width:1px;height:1px;opacity:0;pointer-events:none}
+.hide{display:none!important}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+#intro{position:fixed;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;background:radial-gradient(90% 70% at 50% 40%,#2a0d0c 0,#0c0708 70%)}
+#intro:before{content:"";position:absolute;width:min(70vmin,420px);height:min(70vmin,420px);border-radius:50%;border:2px solid rgba(232,54,47,.55);box-shadow:0 0 40px rgba(232,54,47,.35),inset 0 0 40px rgba(232,54,47,.25);animation:sp 14s linear infinite;pointer-events:none}
+@keyframes sp{to{transform:rotate(360deg)}}
+h1{position:relative;margin:0 0 14px;font-size:clamp(40px,10vw,76px);font-weight:400;letter-spacing:.16em;color:var(--paper)}
+#intro p{position:relative;max-width:420px;margin:0 0 26px;line-height:1.7;color:#cdbfae;font-size:16.5px}
+#start{position:relative;padding:15px 46px;border-radius:999px 999px 6px 999px;background:var(--red);box-shadow:0 0 28px rgba(232,54,47,.5);font-size:18px;letter-spacing:.2em}
+#intro small{position:relative;margin-top:18px;color:#8d7f6e;font-size:13px}
+#hud{position:fixed;left:0;right:0;top:0;z-index:2;display:flex;gap:10px;padding:max(14px,env(safe-area-inset-top)) 14px 0;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:19px 19px 5px 19px;background:var(--glass);border:1px solid var(--line);font-size:13.5px;backdrop-filter:blur(8px)}
+.pill svg{width:16px;height:16px}#dot{width:12px;height:12px;border-radius:50%;background:var(--red);box-shadow:0 0 10px var(--red)}
+.st{margin-left:auto;color:#b9a98f;font-size:12.5px}.st.ok{color:#9fdc9a}.st.err{color:#ffb4a0}
+#hint{position:fixed;left:50%;top:calc(68px + env(safe-area-inset-top));transform:translateX(-50%);max-width:min(440px,90vw);text-align:center;padding:10px 18px;border-radius:14px;background:var(--glass);border:1px solid var(--line);font-size:14.5px;line-height:1.5;z-index:2;transition:opacity .5s}
+footer{position:fixed;left:0;right:0;bottom:max(12px,env(safe-area-inset-bottom));text-align:center;font-size:12px;color:#7d6f5e;z-index:1;pointer-events:none}footer a{color:var(--gold);pointer-events:auto}
+@media(prefers-reduced-motion:reduce){#intro:before{animation:none}}

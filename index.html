@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<!-- © 2026 Huba Rahman. All rights reserved. Do not copy, reuse or sell. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="copyright" content="© 2026 Huba Rahman. All rights reserved. Do not copy, reuse or sell.">
+<title>Red Thread</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230c0708'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23e8362f' stroke-width='2.4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<canvas id="cv"></canvas>
+<video id="vid" playsinline muted></video>
+<section id="intro">
+  <h1>Red Thread</h1>
+  <p>A circle of red thread hangs between your hands. Move your hands apart to make it bigger. Raise one hand to speed time up, lower it to rewind, and close a fist to freeze it.</p>
+  <button id="start"><span>Begin</span></button>
+  <small>Uses your camera. Nothing is recorded or uploaded.</small>
+</section>
+<div id="hud" class="hide">
+  <button class="pill" id="snd" aria-label="Sound on or off"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.5h2.5L8.5 3.5v9L5 9.5H2.5z"/><path id="sndw" d="M11 5.5a3.5 3.5 0 0 1 0 5"/></svg></button>
+  <button class="pill" id="look" aria-label="Change the thread colour"><i id="dot"></i><span id="lname">Vermilion</span></button>
+  <div class="pill st" id="status"><span id="stxt"></span></div>
+</div>
+<div id="hint" class="hide"></div>
+<footer>© 2026 Huba Rahman · <a href="https://hubarahman2001-lab.github.io/portfolio/">See more of my work</a></footer>
+<script src="app.js"></script>
+</body>
+</html>
