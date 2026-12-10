@@ -1,7 +1,9 @@
 /* © 2026 Huba Rahman. All rights reserved. Do not copy, reuse or sell. */
+@font-face{font-family:"Shippori Mincho";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/shippori-mincho-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Shippori Mincho";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/shippori-mincho-latin-700-normal.woff2) format("woff2")}
 :root{--ink:#0c0708;--red:#e8362f;--gold:#f2c46d;--paper:#f4ebe0;--glass:rgba(24,12,12,.7);--line:rgba(242,196,109,.25)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;background:var(--ink);color:var(--paper);font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",Georgia,serif;overflow:hidden}
+html,body{margin:0;height:100%;background:var(--ink);color:var(--paper);font-family:"Shippori Mincho",Georgia,serif;overflow:hidden}
 #cv{position:fixed;inset:0;width:100%;height:100%}#vid{position:fixed;width:1px;height:1px;opacity:0;pointer-events:none}
 .hide{display:none!important}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
 #intro{position:fixed;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;background:radial-gradient(90% 70% at 50% 40%,#2a0d0c 0,#0c0708 70%)}
