@@ -135,7 +135,21 @@ function drawFrame(){
 }
 // ---------- the thread ----------
 const N=70,S=[];for(let i=0;i<N;i++)S.push({k:2+Math.floor(Math.random()*5),a:3+Math.random()*16,p:Math.random()*6.283,w:(Math.random()-.5)*1.2,r:(Math.random()-.5)*10,al:.1+Math.random()*.22,lw:.6+Math.random()*1.3});
-const ST={T:0,ts:1,cx:W/2,cy:H/2,R:120,ang:0,frozen:0,dust:[]};
+const ST={T:0,ts:1,cx:W/2,cy:H/2,R:120,ang:0,frozen:0,dust:[],fill:0};
+// string art: hundreds of straight threads across the loop, dense where the picture is dark
+const SZ=72,spc=document.createElement('canvas');spc.width=spc.height=SZ;const spx=spc.getContext('2d',{willReadFrequently:true}),CH=[],CD=new Float32Array(2600);
+for(let i=0;i<2600;i++){const a=Math.random()*6.283;CH.push([a,a+Math.PI+(Math.random()-.5)*2.5]);}
+function sampleFace(cx,cy,R){const k=SZ/(2*R);spx.save();spx.fillStyle='#808080';spx.fillRect(0,0,SZ,SZ);
+  if(camOn&&vid.readyState>=2){const m=camRect();spx.scale(k,k);spx.translate(-(cx-R),-(cy-R));spx.translate(m.ox+m.dw,m.oy);spx.scale(-1,1);spx.drawImage(vid,0,0,m.dw,m.dh);}
+  else{spx.fillStyle='#d8d8d8';spx.fillRect(0,0,SZ,SZ);spx.fillStyle='#222';spx.beginPath();spx.ellipse(SZ/2,SZ*.42,SZ*.3,SZ*.36,0,Math.PI,0);spx.fill();spx.fillStyle='#eee';spx.beginPath();spx.ellipse(SZ/2,SZ*.52,SZ*.22,SZ*.3,0,0,7);spx.fill();spx.fillStyle='#111';[-1,1].forEach(q=>{spx.beginPath();spx.ellipse(SZ/2+q*SZ*.09,SZ*.47,SZ*.04,SZ*.025,0,0,7);spx.fill();});spx.fillRect(SZ*.42,SZ*.64,SZ*.16,SZ*.02);spx.fillStyle='#333';spx.fillRect(SZ*.15,SZ*.86,SZ*.7,SZ*.2);}
+  spx.restore();const d=spx.getImageData(0,0,SZ,SZ).data,L=new Float32Array(SZ*SZ);let mn=255,mx=0;for(let i=0;i<SZ*SZ;i++){const v=d[i*4]*.3+d[i*4+1]*.59+d[i*4+2]*.11;L[i]=v;if(v<mn)mn=v;if(v>mx)mx=v;}
+  const rg=Math.max(40,mx-mn);for(let i=0;i<SZ*SZ;i++)L[i]=1-(L[i]-mn)/rg;return L;}
+function stringArt(cx,cy,R,c1,fill){
+  const L=sampleFace(cx,cy,R),h=SZ/2,B=[[],[],[],[]];
+  for(let i=0;i<CH.length;i++){const a=CH[i][0],b=CH[i][1],x0=h+Math.cos(a)*(h-1),y0=h+Math.sin(a)*(h-1),x1=h+Math.cos(b)*(h-1),y1=h+Math.sin(b)*(h-1);let d=0;
+    for(let t=.12;t<.9;t+=.19){const x=Math.round(x0+(x1-x0)*t),y=Math.round(y0+(y1-y0)*t);d+=L[y*SZ+x];}d/=4;CD[i]+=(d-CD[i])*.35;
+    const al=clamp((CD[i]-.48)*2.6,0,1)*fill;if(al>.08)B[Math.min(3,Math.floor(al*4))].push(i);}
+  ctx.lineCap='round';B.forEach((arr,bi)=>{if(!arr.length)return;ctx.strokeStyle=rgba(c1,.1+bi*.1);ctx.lineWidth=.6+bi*.15;ctx.beginPath();arr.forEach(i=>{const a=CH[i][0],b=CH[i][1];ctx.moveTo(cx+Math.cos(a)*R,cy+Math.sin(a)*R);ctx.lineTo(cx+Math.cos(b)*R,cy+Math.sin(b)*R);});ctx.stroke();});}
 function update(dt){
   if(fx==='frame'){updateFrame(dt);return;}
   let cx=W/2,cy=H/2,R=Math.min(W,H)*.22,target=1,fist=false;
@@ -144,6 +158,7 @@ function update(dt){
   if(hands.length&&Math.abs(target)<.3)target=1;
   if(fist)target=0;
   ST.ts=lerp(ST.ts,target,clamp(dt*5,0,1));ST.T+=dt*ST.ts;
+  {const mv=(Math.hypot(cx-ST.cx,cy-ST.cy)+Math.abs(R-ST.R))/Math.max(dt,.001),can=hands.length>=2||!camOn;ST.fill=clamp(ST.fill+(can&&mv<260?dt/1.1:-dt/.6),0,1);}
   ST.cx=lerp(ST.cx,cx,clamp(dt*12,0,1));ST.cy=lerp(ST.cy,cy,clamp(dt*12,0,1));ST.R=lerp(ST.R,R,clamp(dt*10,0,1));ST.frozen=lerp(ST.frozen,fist?1:0,clamp(dt*6,0,1));
   humSet(ST.ts);
   if(Math.abs(ST.ts)>.3&&Math.random()<.5){const a=Math.random()*6.283;ST.dust.push({a,r:ST.R+(Math.random()-.5)*24,l:1,s:(Math.random()-.5)*.6});}
@@ -158,12 +173,13 @@ function draw(){
   ctx.globalCompositeOperation='lighter';
   // soft glow inside the loop
   const gg=ctx.createRadialGradient(cx,cy,R*.6,cx,cy,R*1.5);gg.addColorStop(0,rgba(c1,.0));gg.addColorStop(.55,rgba(c1,.16));gg.addColorStop(1,rgba(c1,0));ctx.fillStyle=gg;ctx.beginPath();ctx.arc(cx,cy,R*1.5,0,7);ctx.fill();
+  if(ST.fill>.02)stringArt(cx,cy,R,'#e8362f'===c1?'#ff3b30':c1,smoothF(ST.fill));
   S.forEach((s,i)=>{
     ctx.beginPath();const steps=90;
     for(let j=0;j<=steps;j++){const th=j/steps*6.283,rr=R+s.r+s.a*Math.sin(s.k*th+s.p+T*s.w*2.2)*(R/150)+Math.sin(th*3-T*.7+i)*3;const x=cx+Math.cos(th+T*.05*s.w)*rr,y=cy+Math.sin(th+T*.05*s.w)*rr;j?ctx.lineTo(x,y):ctx.moveTo(x,y);}
-    ctx.closePath();ctx.strokeStyle=rgba(i%7===0?c2:c1,s.al*(1-ST.frozen*.25));ctx.lineWidth=s.lw;ctx.stroke();
+    ctx.closePath();ctx.strokeStyle=rgba(i%7===0?c2:c1,s.al*(1-ST.frozen*.25)*(1-ST.fill*.65));ctx.lineWidth=s.lw;ctx.stroke();
   });
-  ctx.strokeStyle=rgba(c2,.55);ctx.lineWidth=1.4;ctx.beginPath();for(let j=0;j<=120;j++){const th=j/120*6.283,rr=R+Math.sin(th*4+T*1.6)*5;const x=cx+Math.cos(th)*rr,y=cy+Math.sin(th)*rr;j?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.closePath();ctx.stroke();
+  ctx.strokeStyle='rgba(255,255,255,'+(.75-ST.fill*.3)+')';ctx.lineWidth=1.4;ctx.beginPath();for(let j=0;j<=120;j++){const th=j/120*6.283,rr=R+Math.sin(th*4+T*1.6)*5;const x=cx+Math.cos(th)*rr,y=cy+Math.sin(th)*rr;j?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.closePath();ctx.stroke();
   ST.dust.forEach(d=>{ctx.fillStyle=rgba(c2,d.l*.8);ctx.beginPath();ctx.arc(cx+Math.cos(d.a)*d.r,cy+Math.sin(d.a)*d.r,1.8,0,7);ctx.fill();});
   // the hands
   hands.forEach(h=>{if(h.mouse)return;ctx.strokeStyle=rgba(c2,.25);ctx.lineWidth=1.4;[[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],[9,13],[13,14],[14,15],[15,16],[13,17],[17,18],[18,19],[19,20],[0,17]].forEach(([a,b])=>{ctx.beginPath();ctx.moveTo(h.pts[a].x,h.pts[a].y);ctx.lineTo(h.pts[b].x,h.pts[b].y);ctx.stroke();});});
@@ -176,6 +192,7 @@ function draw(){
   const na=Math.PI+(clamp(ts,-3,3)+3)/6*Math.PI;ctx.strokeStyle=c1;ctx.lineWidth=3;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(dx,dy);ctx.lineTo(dx+Math.cos(na)*(dr-8),dy+Math.sin(na)*(dr-8));ctx.stroke();
   ctx.fillStyle='#f4ebe0';ctx.textAlign='center';ctx.font='15px Georgia,serif';ctx.fillText(Math.abs(ts)<.08?'time stopped':(ts<0?'rewinding ':'')+Math.abs(ts).toFixed(1)+'x',dx,dy+26);
 }
+const smoothF=t=>t*t*(3-2*t);
 let hintT=0;function hint(t,ms=5200){const e=$('#hint');e.textContent=t;e.classList.remove('hide');e.style.opacity=1;clearTimeout(hintT);hintT=setTimeout(()=>{e.style.opacity=0;},ms);}
 function begin(m){$('#intro').classList.add('hide');$('#hud').classList.remove('hide');audio();humStart();startCamera();setFx(m);}
 $('#start').onclick=()=>begin('thread');$('#startf').onclick=()=>begin('frame');
